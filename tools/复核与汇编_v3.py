@@ -6,8 +6,8 @@ from fractions import Fraction as F
 import hashlib
 import json
 
-ROOT = Path(__file__).resolve().parent
-files = sorted(ROOT.glob('*_题目母稿_*.md'))
+ROOT = Path(__file__).resolve().parent.parent
+files = sorted((ROOT/'questions').glob('[0-9][0-9][0-9]-[0-9][0-9][0-9].md'))
 questions = []
 tracks, levels = Counter(), Counter()
 for f in files:
@@ -67,8 +67,8 @@ check('116 唯一最优', [s for r,s in feasible if r==max(x[0] for x in feasibl
 check('118 关键路径', 2+4+2+1==9)
 manifest = [{'file':f.name,'sha256':hashlib.sha256(f.read_bytes()).hexdigest()} for f in files]
 report = {'status':'design-only; not execution validation','questions':len(questions),'tracks':dict(tracks),'difficulty_design_labels':dict(levels),'checks_passed':checks,'limits':['未自动验证逐题评分加总；新增051–120量规由案头逐项核算','未完成全库双人语义复核、执行器、参考路径实跑、错误提交校准或模型试测','母稿含答案及私有初始化，不可直接投递候选智能体'],'source_manifest':manifest}
-(ROOT/'16_结构与数值复核结果.json').write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding='utf-8')
+(ROOT/'results'/'16_结构与数值复核结果.json').write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding='utf-8')
 header = '# PQC-120 v3 完整评测方母稿\n\n版本：v3.0-design-complete-01。\n\n**内部设计稿，包含参考答案、私有初始化和答案性评分锚点，不得直接投递候选智能体。**\n\n120题正文已完成；结构检查和部分精确数值复算不等于执行验证。实际执行器、材料包、参考路径实跑、评分校准与模型试测尚未完成。\n\n'
-sections = [ROOT/'00_改进版框架与发布门槛.md',ROOT/'03_逐题改造清单.md']+files
-(ROOT/'15_PQC120_v3_完整评测方母稿.md').write_text(header+'\n\n---\n\n'.join(f.read_text(encoding='utf-8') for f in sections),encoding='utf-8')
+sections = [ROOT/'docs'/'00_改进版框架与发布门槛.md',ROOT/'docs'/'03_逐题改造清单.md']+files
+(ROOT/'questions'/'PQC120_v3_完整评测方母稿.md').write_text(header+'\n\n---\n\n'.join(f.read_text(encoding='utf-8') for f in sections),encoding='utf-8')
 print(json.dumps({'questions':len(questions),'tracks':dict(tracks),'difficulty':dict(levels),'exact_checks_passed':len(checks),'deliverables':['15_PQC120_v3_完整评测方母稿.md','16_结构与数值复核结果.json']},ensure_ascii=False))
