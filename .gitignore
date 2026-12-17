@@ -1,0 +1,17 @@
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.venv/
+venv/
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+*.tmp
+
+# 非本基准资产：第三方服务副本、远端探测脚本、开发期探针
+agent_api_fixed.py
+probe_api.py
+cdp_probe.py
+_probe/
